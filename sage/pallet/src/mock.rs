@@ -334,6 +334,7 @@ impl ExtBuilder {
 					(LOW_LIQUIDITY_ASSET_ID, alice(), 1),
 				],
 				next_asset_id: None,
+				reserves: Default::default(),
 			},
 			sage: GenesisConfig { organizer: None, season: None },
 		};

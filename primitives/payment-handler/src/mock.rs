@@ -248,6 +248,7 @@ impl ExtBuilder {
 					(NOT_WHITE_LISTED_ASSET_ID, ALICE, 100),
 				],
 				next_asset_id: None,
+				reserves: Default::default(),
 			},
 		};
 
