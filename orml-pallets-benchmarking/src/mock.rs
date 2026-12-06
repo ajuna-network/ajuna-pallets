@@ -116,6 +116,9 @@ impl orml_vesting::Config for Runtime {
 	type WeightInfo = ();
 	type MaxVestingSchedules = frame_support::traits::ConstU32<100>;
 	type BlockNumberProvider = MockBlockNumberProvider;
+	// Only used by the benchmarks of `orml-vesting` itself, we run our own.
+	#[cfg(feature = "runtime-benchmarks")]
+	type BenchmarkHelper = ();
 }
 
 pub fn new_test_ext() -> sp_io::TestExternalities {
