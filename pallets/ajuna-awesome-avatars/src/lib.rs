@@ -1651,24 +1651,23 @@ pub mod pallet {
 
 						// If the leader avatar has turned into a Legendary avatar and
 						// the tournament is in its active phase then we try to rank it
-						if is_tournament_in_active_period {
-							if let Some((_, config)) =
+						if is_tournament_in_active_period &&
+							let Some((_, config)) =
 								T::TournamentHandler::get_active_tournament_config_for(season_id)
-							{
-								let sacrifices_are_in_bounds =
-									input_sacrifices.into_iter().all(|(_, sacrifice)| {
-										sacrifice.minted_at >= config.start &&
-											sacrifice.minted_at <= config.active_end
-									});
+						{
+							let sacrifices_are_in_bounds =
+								input_sacrifices.into_iter().all(|(_, sacrifice)| {
+									sacrifice.minted_at >= config.start &&
+										sacrifice.minted_at <= config.active_end
+								});
 
-								let leader_in_bounds = input_leader.1.minted_at >= config.start &&
-									input_leader.1.minted_at <= config.active_end;
+							let leader_in_bounds = input_leader.1.minted_at >= config.start &&
+								input_leader.1.minted_at <= config.active_end;
 
-								if sacrifices_are_in_bounds && leader_in_bounds {
-									T::TournamentHandler::try_rank_entity_in_tournament_for(
-										season_id, &leader_id, &leader,
-									)?;
-								}
+							if sacrifices_are_in_bounds && leader_in_bounds {
+								T::TournamentHandler::try_rank_entity_in_tournament_for(
+									season_id, &leader_id, &leader,
+								)?;
 							}
 						}
 					}

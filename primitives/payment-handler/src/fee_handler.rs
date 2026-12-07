@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU Affero General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-pub use crate::distribute_fee::DistributeFee;
+pub use crate::distribute_fee::{DistributeFee, TakeNoFee};
 use crate::withdraw_credit::WithdrawCredit;
 use core::{fmt::Debug, marker::PhantomData};
 use frame_support::{
@@ -262,22 +262,18 @@ where
 	) -> Result<W::Credit, DispatchError> {
 		let mut final_fee = fee_credit;
 
-		if let Some(allocation) = Tournament::distribute_fee(final_fee.peek(), account, identifier)
+		if let Some(allocation) = Tournament::distribute_fee(final_fee.peek(), account, identifier) &&
+			allocation.amount > 0_u32.into()
 		{
-			if allocation.amount > 0_u32.into() {
-				let tournament_credit = final_fee.extract(allocation.amount);
+			let tournament_credit = final_fee.extract(allocation.amount);
 
-				if let Err(credit) = W::Assets::resolve(&allocation.beneficiary, tournament_credit)
-				{
-					// We decide to continue here, because the error has nothing to do with the
-					// account sending the transaction. It would be a bad user experience if
-					// the transaction fails because we can't allocate the fees to the recipient.
-					log::error!(
-						"Could not deposit to tournament account, it probably doesn't exist."
-					);
-					// Reabsorb the credit; it can still be used.
-					let _ = final_fee.subsume(credit).defensive();
-				}
+			if let Err(credit) = W::Assets::resolve(&allocation.beneficiary, tournament_credit) {
+				// We decide to continue here, because the error has nothing to do with the
+				// account sending the transaction. It would be a bad user experience if
+				// the transaction fails because we can't allocate the fees to the recipient.
+				log::error!("Could not deposit to tournament account, it probably doesn't exist.");
+				// Reabsorb the credit; it can still be used.
+				let _ = final_fee.subsume(credit).defensive();
 			}
 		}
 
@@ -454,22 +450,18 @@ where
 	) -> Result<W::Credit, DispatchError> {
 		let mut final_fee = fee_credit;
 
-		if let Some(allocation) = Tournament::distribute_fee(final_fee.peek(), account, identifier)
+		if let Some(allocation) = Tournament::distribute_fee(final_fee.peek(), account, identifier) &&
+			allocation.amount > 0_u32.into()
 		{
-			if allocation.amount > 0_u32.into() {
-				let tournament_credit = final_fee.extract(allocation.amount);
+			let tournament_credit = final_fee.extract(allocation.amount);
 
-				if let Err(credit) = W::Assets::resolve(&allocation.beneficiary, tournament_credit)
-				{
-					// We decide to continue here, because the error has nothing to do with the
-					// account sending the transaction. It would be a bad user experience if
-					// the transaction fails because we can't allocate the fees to the recipient.
-					log::error!(
-						"Could not deposit to tournament account, it probably doesn't exist."
-					);
-					// Reabsorb the credit; it can still be used.
-					final_fee.subsume(credit);
-				}
+			if let Err(credit) = W::Assets::resolve(&allocation.beneficiary, tournament_credit) {
+				// We decide to continue here, because the error has nothing to do with the
+				// account sending the transaction. It would be a bad user experience if
+				// the transaction fails because we can't allocate the fees to the recipient.
+				log::error!("Could not deposit to tournament account, it probably doesn't exist.");
+				// Reabsorb the credit; it can still be used.
+				final_fee.subsume(credit);
 			}
 		}
 

@@ -40,8 +40,9 @@ pub struct MogwaiStruct<
 	pub owner: AccountId,
 }
 
-#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, Eq, TypeInfo, MaxEncodedLen)]
+#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, Eq, TypeInfo, MaxEncodedLen, Default)]
 pub enum MogwaiGeneration {
+	#[default]
 	First = 1,
 	Second = 2,
 	Third = 3,
@@ -67,12 +68,6 @@ impl MogwaiGeneration {
 			1..=16 => Self::from(num),
 			_ => Self::Sixteenth,
 		}
-	}
-}
-
-impl Default for MogwaiGeneration {
-	fn default() -> Self {
-		Self::First
 	}
 }
 
@@ -114,20 +109,15 @@ pub enum BreedType {
 	RezRez = 3,
 }
 
-#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, Eq, TypeInfo, MaxEncodedLen)]
+#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, Eq, TypeInfo, MaxEncodedLen, Default)]
 pub enum RarityType {
+	#[default]
 	Common = 0,
 	Uncommon = 1,
 	Rare = 2,
 	Epic = 3,
 	Legendary = 4,
 	Mythical = 5,
-}
-
-impl Default for RarityType {
-	fn default() -> Self {
-		Self::Common
-	}
 }
 
 impl From<u8> for RarityType {
@@ -150,20 +140,15 @@ impl From<u16> for RarityType {
 	}
 }
 
-#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, TypeInfo, MaxEncodedLen)]
+#[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, TypeInfo, MaxEncodedLen, Default)]
 pub enum PhaseType {
+	#[default]
 	None = 0,
 	Bred = 1,
 	Hatched = 2,
 	Matured = 3,
 	Mastered = 4,
 	Exalted = 5,
-}
-
-impl Default for PhaseType {
-	fn default() -> Self {
-		Self::None
-	}
 }
 
 #[derive(Encode, Decode, Debug, Copy, Clone, PartialEq, TypeInfo, MaxEncodedLen)]
@@ -222,16 +207,11 @@ pub type Balance = u128;
 pub const MILLIMOGS: Balance = 1_000_000_000;
 pub const DMOGS: Balance = 1_000 * MILLIMOGS;
 
-#[derive(Encode, Decode, Copy, Clone, PartialEq, TypeInfo)]
+#[derive(Encode, Decode, Copy, Clone, PartialEq, TypeInfo, Default)]
 pub enum FeeType {
+	#[default]
 	Default = 0,
 	Remove = 1,
-}
-
-impl Default for FeeType {
-	fn default() -> Self {
-		Self::Default
-	}
 }
 
 pub struct Pricing;
@@ -288,18 +268,13 @@ impl Pricing {
 	}
 }
 
-#[derive(Encode, Decode, Clone, PartialEq)]
+#[derive(Encode, Decode, Clone, PartialEq, Default)]
 pub enum GameConfigType {
+	#[default]
 	Activated = 0,
 	MaxMogwaisInAccount = 1,
 	MaxStashSize = 2,
 	AccountNaming = 3,
-}
-
-impl Default for GameConfigType {
-	fn default() -> Self {
-		Self::Activated
-	}
 }
 
 #[derive(Encode, Decode, Default, Clone, PartialEq)]
@@ -350,16 +325,11 @@ impl GameConfig {
 	}
 }
 
-#[derive(Encode, Decode, Clone, PartialEq, TypeInfo)]
+#[derive(Encode, Decode, Clone, PartialEq, TypeInfo, Default)]
 pub enum GameEventType {
+	#[default]
 	Default = 0,
 	Hatch = 1,
-}
-
-impl Default for GameEventType {
-	fn default() -> Self {
-		Self::Default
-	}
 }
 
 impl GameEventType {

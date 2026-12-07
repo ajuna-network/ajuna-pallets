@@ -200,16 +200,19 @@ parameter_types! {
 #[cfg(feature = "runtime-benchmarks")]
 pub struct AssetHelper;
 #[cfg(feature = "runtime-benchmarks")]
-impl<AssetId: From<u32>> pallet_assets::BenchmarkHelper<AssetId> for AssetHelper {
+impl<AssetId: From<u32>> pallet_assets::BenchmarkHelper<AssetId, ()> for AssetHelper {
 	fn create_asset_id_parameter(id: u32) -> AssetId {
 		id.into()
 	}
+	fn create_reserve_id_parameter(_: u32) {}
 }
 
 impl pallet_assets::Config for Test {
 	type RuntimeEvent = RuntimeEvent;
 	type Balance = MockBalance;
 	type RemoveItemsLimit = frame_support::traits::ConstU32<1000>;
+	type ReserveData = ();
+	type AssetIdAllocator = ();
 	type AssetId = MockAssetId;
 	type AssetIdParameter = parity_scale_codec::Compact<MockAssetId>;
 	type Currency = Balances;

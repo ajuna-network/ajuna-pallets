@@ -8,7 +8,9 @@ mod random_hash {
 	fn setup_blocks(blocks: u64) {
 		let mut parent_hash = System::parent_hash();
 
-		for i in 1..(blocks + 1) {
+		// `System::initialize` requires strictly increasing block numbers.
+		let start = System::block_number() + 1;
+		for i in start..(start + blocks) {
 			System::reset_events();
 			System::initialize(&i, &parent_hash, &Default::default());
 			Randomness::on_initialize(i);

@@ -235,6 +235,8 @@ macro_rules! impl_assets {
 			type RuntimeEvent = RuntimeEvent;
 			type Balance = Balance;
 			type RemoveItemsLimit = ConstU32<1000>;
+			type ReserveData = ();
+			type AssetIdAllocator = ();
 			type AssetId = PalletAssetsAssetId;
 			type AssetIdParameter = parity_scale_codec::Compact<u32>;
 			type Currency = Balances;
