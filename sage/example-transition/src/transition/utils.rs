@@ -84,10 +84,10 @@ impl CasinoJamUtils {
 			reward = spin_factor.saturating_add(512_u32.saturating_mul(bonus_factor));
 		}
 
-		if reward == 0 {
-			if let (4, 4) = (spin.bonus_1, spin.bonus_2) {
-				reward = 1;
-			}
+		if reward == 0 &&
+			let (4, 4) = (spin.bonus_1, spin.bonus_2)
+		{
+			reward = 1;
 		}
 
 		reward

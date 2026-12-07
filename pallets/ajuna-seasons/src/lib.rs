@@ -487,12 +487,11 @@ pub mod pallet {
 		}
 
 		fn is_active_season_and_infinite(season_id: &SeasonIdOf<T, I>) -> bool {
-			if let Ok(current_season) = CurrentSeasonStatus::<T, I>::get() {
-				if &current_season.season_id == season_id {
-					if let Some(schedule) = SeasonSchedules::<T, I>::get(season_id) {
-						return schedule.end.is_none();
-					}
-				}
+			if let Ok(current_season) = CurrentSeasonStatus::<T, I>::get() &&
+				&current_season.season_id == season_id &&
+				let Some(schedule) = SeasonSchedules::<T, I>::get(season_id)
+			{
+				return schedule.end.is_none();
 			}
 
 			false
@@ -516,33 +515,29 @@ pub mod pallet {
 				ensure!(schedule.start < *end, Error::<T, I>::SeasonEndBeforeStart);
 			}
 
-			if let Some(prev_season_id) = PrevSeasonChain::<T, I>::get(season_id) {
-				if let Some(prev_schedule) = SeasonSchedules::<T, I>::get(prev_season_id) {
-					ensure!(
-						prev_schedule.start < schedule.early_start,
-						Error::<T, I>::SeasonStartOverlapsPreviousSeason
-					);
+			if let Some(prev_season_id) = PrevSeasonChain::<T, I>::get(season_id) &&
+				let Some(prev_schedule) = SeasonSchedules::<T, I>::get(prev_season_id)
+			{
+				ensure!(
+					prev_schedule.start < schedule.early_start,
+					Error::<T, I>::SeasonStartOverlapsPreviousSeason
+				);
 
-					if prev_schedule.end.is_none() {
-						return Err(
-							Error::<T, I>::CannotScheduleSeasonIfPreviousSeasonIsInfinite.into()
-						);
-					}
+				if prev_schedule.end.is_none() {
+					return Err(Error::<T, I>::CannotScheduleSeasonIfPreviousSeasonIsInfinite.into());
 				}
 			}
 
-			if let Some(next_season_id) = NextSeasonChain::<T, I>::get(season_id) {
-				if let Some(next_schedule) = SeasonSchedules::<T, I>::get(next_season_id) {
-					ensure!(
-						schedule.start < next_schedule.early_start,
-						Error::<T, I>::SeasonStartOverlapsNextSeason
-					);
+			if let Some(next_season_id) = NextSeasonChain::<T, I>::get(season_id) &&
+				let Some(next_schedule) = SeasonSchedules::<T, I>::get(next_season_id)
+			{
+				ensure!(
+					schedule.start < next_schedule.early_start,
+					Error::<T, I>::SeasonStartOverlapsNextSeason
+				);
 
-					if schedule.end.is_none() {
-						return Err(
-							Error::<T, I>::CannotScheduleInfiniteSeasonIfNextSeasonExists.into()
-						);
-					}
+				if schedule.end.is_none() {
+					return Err(Error::<T, I>::CannotScheduleInfiniteSeasonIfNextSeasonExists.into());
 				}
 			}
 
