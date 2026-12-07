@@ -2425,7 +2425,7 @@ dependencies = [
 [[package]]
 name = "orml-vesting"
 version = "1.5.0"
-source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?branch=polkadot-stable2606-5#1542a353e325427e52f4330feb2b9986490879b4"
+source = "git+https://github.com/ajuna-network/open-runtime-module-library.git?rev=ebe6a390ff8f1670a0bd21c7c822609934b8ddea#ebe6a390ff8f1670a0bd21c7c822609934b8ddea"
 dependencies = [
  "frame-benchmarking",
  "frame-support",

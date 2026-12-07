@@ -6,7 +6,7 @@ repository = "https://github.com/ajuna-network/ajuna-pallets"
 version    = "0.15.0"
 
 [workspace.metadata.psvm]
-version = "polkadot-stable2506-1"
+version = "polkadot-stable2606-5"
 
 [workspace]
 resolver = "2"
@@ -56,7 +56,8 @@ sp-std                                     = { version = "14.0.0", default-featu
 
 # orml
 # ORML has no release for polkadot-stable2606 yet, use the ajuna fork until it has.
-orml-vesting = { git = "https://github.com/ajuna-network/open-runtime-module-library.git", branch = "polkadot-stable2606-5", default-features = false }
+# Pinned to a commit of branch `polkadot-stable2606-5`.
+orml-vesting = { git = "https://github.com/ajuna-network/open-runtime-module-library.git", rev = "ebe6a390ff8f1670a0bd21c7c822609934b8ddea", default-features = false }
 
 # Ajuna
 ajuna-payment-handler                     = { path = "primitives/payment-handler", default-features = false }
