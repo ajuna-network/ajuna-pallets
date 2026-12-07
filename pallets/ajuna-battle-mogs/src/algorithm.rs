@@ -403,7 +403,7 @@ impl Generation {
 		let rng_gen_1 = hash[0] as u16 + hash[1] as u16;
 		let rng_gen_3 = hash[4] as u16 + hash[5] as u16;
 
-		if (rng_gen_1 % gen_multiplier) == 0 {
+		if rng_gen_1.is_multiple_of(gen_multiplier) {
 			out_generation += 1;
 			out_rarity = 1;
 			let rng_gen_2 = hash[2] as u16 + hash[3] as u16;
@@ -415,7 +415,7 @@ impl Generation {
 					out_rarity = 3;
 				}
 			}
-		} else if (rng_gen_3 % gen_multiplier) == 0 {
+		} else if rng_gen_3.is_multiple_of(gen_multiplier) {
 			out_generation -= 1;
 		}
 
