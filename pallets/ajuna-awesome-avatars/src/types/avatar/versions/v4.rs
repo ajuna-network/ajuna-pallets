@@ -141,23 +141,23 @@ impl<T: Config> Forger<T> for ForgerV4<T> {
 
 		for hash in random_hash.as_ref().iter().take(rolls) {
 			let roll = hash % MAX_PERCENTAGE;
-			if roll <= prob {
-				if let Some(first_matched_index) = unique_matched_indexes.pop_first() {
-					let nucleotide = leader.dna[first_matched_index];
-					let current_tier_index = season
-						.tiers
-						.clone()
-						.into_iter()
-						.position(|tier| tier as u8 == nucleotide >> 4)
-						.ok_or(Error::<T>::UnknownTier)?;
+			if roll <= prob &&
+				let Some(first_matched_index) = unique_matched_indexes.pop_first()
+			{
+				let nucleotide = leader.dna[first_matched_index];
+				let current_tier_index = season
+					.tiers
+					.clone()
+					.into_iter()
+					.position(|tier| tier as u8 == nucleotide >> 4)
+					.ok_or(Error::<T>::UnknownTier)?;
 
-					let already_maxed_out = current_tier_index == (season.tiers.len() - 1);
-					if !already_maxed_out {
-						let next_tier = season.tiers[current_tier_index + 1].clone() as u8;
-						let upgraded_nucleotide = (next_tier << 4) | (nucleotide & 0b0000_1111);
-						leader.dna[first_matched_index] = upgraded_nucleotide;
-						upgraded_components += 1;
-					}
+				let already_maxed_out = current_tier_index == (season.tiers.len() - 1);
+				if !already_maxed_out {
+					let next_tier = season.tiers[current_tier_index + 1].clone() as u8;
+					let upgraded_nucleotide = (next_tier << 4) | (nucleotide & 0b0000_1111);
+					leader.dna[first_matched_index] = upgraded_nucleotide;
+					upgraded_components += 1;
 				}
 			}
 		}

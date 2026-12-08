@@ -257,6 +257,8 @@ impl Ranged for PetType {
 	}
 }
 
+// Not used in code, kept as the reference for the pet part byte values of v2 avatars.
+#[allow(dead_code)]
 #[derive(Copy, Clone, Debug, Default, Ord, PartialOrd, Eq, PartialEq)]
 pub(crate) enum PetPartType {
 	#[default]

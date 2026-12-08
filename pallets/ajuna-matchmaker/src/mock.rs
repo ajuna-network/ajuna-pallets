@@ -1,28 +1,14 @@
 use crate as pallet_matchmaker;
 use frame_support::{
-	pallet_prelude::DecodeWithMemTracking,
 	parameter_types,
-	traits::{ConstU16, ConstU64, Get},
+	traits::{ConstU16, ConstU64},
 };
-use parity_scale_codec::{Decode, Encode, MaxEncodedLen};
-use scale_info::TypeInfo;
 use sp_core::H256;
 use sp_runtime::{
 	BuildStorage,
 	testing::TestSignature,
 	traits::{BlakeTwo256, IdentifyAccount, IdentityLookup, Verify},
 };
-
-#[derive(
-	Debug, PartialEq, Eq, Clone, Encode, Decode, DecodeWithMemTracking, MaxEncodedLen, TypeInfo,
-)]
-pub struct ParameterGet<const N: u32>;
-
-impl<const N: u32> Get<u32> for ParameterGet<N> {
-	fn get() -> u32 {
-		N
-	}
-}
 
 // Configure a mock runtime to test the pallet.
 frame_support::construct_runtime!(
